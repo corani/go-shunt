@@ -1,0 +1,27 @@
+package main
+
+type Queue[T any] struct {
+	data []T
+}
+
+func NewQueue[T any]() *Queue[T] {
+	return &Queue[T]{}
+}
+
+func (d *Queue[T]) Append(v T) {
+	d.data = append(d.data, v)
+}
+
+func (d *Queue[T]) Iter() chan T {
+	ch := make(chan T)
+
+	go func() {
+		for _, v := range d.data {
+			ch <- v
+		}
+
+		close(ch)
+	}()
+
+	return ch
+}

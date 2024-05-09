@@ -76,6 +76,8 @@ func evaluate(expr string) (float64, error) {
 		operators.Pop()
 	}
 
+	fmt.Println("RPN:", output)
+
 	// Evaluate the output queue in RPN.
 	var (
 		stack []float64

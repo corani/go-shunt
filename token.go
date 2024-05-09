@@ -43,8 +43,17 @@ func NewToken(t TokenType, s string) Token {
 	return Token{Type: t, AsString: s, AsFloat: f, Precedence: p, NumArgs: n}
 }
 
-func (t *Token) String() string {
-	return t.AsString
+func (t Token) String() string {
+	switch t.Type {
+	case Number, ParenLeft, ParenRight:
+		return t.AsString
+	case EOF:
+		return "<EOF>"
+	case Operator:
+		return fmt.Sprintf("%s/%d", t.AsString, t.NumArgs)
+	default:
+		return "<invalid>"
+	}
 }
 
 func (t *Token) Float() float64 {
